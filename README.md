@@ -23,12 +23,53 @@ Reconstrução das decisões arquiteturais da Horalis (2019–2025) e do retrato
 5. **Mapeamento** ([_mapeamento.md](docs/adrs/_mapeamento.md)): cruzamento commit × rastro e triagem pela regra dos 3 Es.
 6. **Produção:** primeiro as ADRs, com o script rodando a cada lote; depois o índice; depois o HLD, escrito a partir do código; por fim o C4, derivado do HLD e validado assim que o primeiro nível ficou pronto.
 
+### Comandos usados na análise e na conferência
+
+| Comando | Para que serviu |
+|---|---|
+| `git log --reverse --date=short --format='%h %ad %an \| %s'` | Linha do tempo completa dos commits, do mais antigo ao mais novo, com data e autor: base das datas das ADRs |
+| `git show --stat <hash>` / `git show --name-status <hash>` | Quais arquivos um commit criou, alterou, renomeou ou apagou: revela mudanças de estrutura, como o schema por clínica e a remoção do deploy na VPS |
+| `git show <hash> -- <arquivo>` | O diff de um arquivo num commit: prova o que mudou de fato, como o canal padrão de `email` para `sms` |
+| `git show -s --format=%B <hash>` | Corpo da mensagem do commit: confirmou que só os reverts tinham descrição, então o porquê teria de vir dos rastros |
+| `git log -S'<texto>' -- <arquivo>` | Em qual commit um trecho entrou ou saiu do arquivo: corrigiu a origem do s3mock |
+| `git log main --oneline -- <caminho>` | Se um caminho citado tem histórico na main, inclusive arquivos já apagados (critério de evidência) |
+| `git cat-file -e <hash>` | Se um hash citado existe no repositório (critério de evidência) |
+| `git merge-base --is-ancestor 683762f main` | Se o histórico do repositório base continua intacto sob a main |
+| `git diff --stat 683762f main -- . ':!docs/adrs' ...` | Se nada mudou fora das pastas permitidas |
+| `grep -rn '<termo>' app config routes` | Onde algo é usado no código do HEAD, como `BelongsToTenant` nos models e as consultas que filtram `tenant_id` à mão |
+| `java -jar plantuml.jar -checkonly "docs/c4/*.puml"` | Se os diagramas C4 compilam, do mesmo jeito que o avaliador confere (`-tpng` gerou as imagens para conferência visual) |
+| `bash docs/adrs/_verificar.sh` | Junta as checagens acima: restrições, numeração e datas, hashes, caminhos, relações recíprocas, Mermaid × metadados e PlantUML |
+
 ## Prompts escritos e adaptados
 
-Abertura do trabalho:
+Abertura do trabalho, como foi usada:
 
 ```text
 Analise esse enunciado e crie um plano de implementação.
+```
+
+Versão refinada depois. A original deixava a IA inferir objetivo, fontes e regras, e o primeiro plano saiu com afirmações sem prova (ver erros 1 e 2 abaixo). A versão refinada põe a regra de evidência já na abertura:
+
+```text
+Você vai me ajudar a reconstruir as decisões arquiteturais de um sistema legado (Horalis)
+a partir do código, do histórico do git e de rastros incompletos. Leia o enunciado e crie
+um plano de implementação, sem executar nada ainda.
+
+Fontes: o git log completo (é material de trabalho), o código no HEAD e os rastros
+(contexto/, docs/ARQUITETURA.md, docs/postmortems/). Comece por contexto/LEIA-ME.md.
+Trate os rastros como fonte, não como verdade: são incompletos e podem divergir entre si.
+
+Regra central: não invente. Todo "porquê", alternativa ou consequência precisa vir de uma
+fonte citada (hash de commit ou arquivo + data do rastro). O que as fontes não responderem
+fica como Needs Input. Separe sempre o que está provado do que é hipótese.
+
+O plano deve trazer:
+1. fases de trabalho e a ordem de produção dos entregáveis (ADRs, índice, HLD, C4, README);
+2. uma tabela de decisões candidatas com data, commits, rastro do porquê, status e relações;
+3. os candidatos que provavelmente não pedem ADR, pela regra dos 3 Es;
+4. os riscos de reprovação nos critérios de aceite (restrições de diretório, histórico,
+   hashes e caminhos citados, compilação do PlantUML) e como verificá-los;
+5. os pontos de julgamento que eu preciso decidir.
 ```
 
 Regras para a escrita das ADRs:
