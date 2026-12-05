@@ -10,8 +10,8 @@ Porta de entrada das ADRs reconstruídas a partir do código, do histórico do g
 
 | ADR | Título | Status | Data |
 |---|---|---|---|
-| [ADR-001](ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) | Monólito Laravel com telas Blade renderizadas no servidor | Accepted | 2019-04-02 |
-| [ADR-002](ADR-002-postgresql-como-banco-de-dados.md) | PostgreSQL como banco de dados | Accepted | 2019-04-02 |
+| [ADR-001](ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) | Monólito Laravel com telas Blade renderizadas no servidor | Accepted | 2019-04-01 |
+| [ADR-002](ADR-002-postgresql-como-banco-de-dados.md) | PostgreSQL como banco de dados | Accepted | 2019-04-01 |
 | [ADR-003](ADR-003-isolamento-de-clinicas-por-schema-no-postgresql.md) | Isolamento das clínicas por schema no PostgreSQL | Superseded | 2019-04-02 |
 | [ADR-004](ADR-004-envio-sincrono-de-lembretes-por-comando-agendado.md) | Envio síncrono de lembretes por comando agendado no cron | Superseded | 2019-06-03 |
 | [ADR-005](ADR-005-fila-redis-com-worker-dedicado-para-lembretes.md) | Fila no Redis com worker dedicado para os lembretes | Accepted | 2020-02-12 |
@@ -128,4 +128,4 @@ Critério: a regra dos 3 Es. Para virar ADR, a decisão precisa ser **estrutural
 | Sentry para erros | `2bc64ae` (2019-09-10), `4e03756` | **Não evidente.** Nenhuma fonte registra a escolha nem alternativas, só o uso (postmortem de 2022). Aparece no HLD e no C4 como sistema externo. |
 | Correção do fuso dos lembretes | `81c9949`; #geral 2022-11-08 | **Não é decisão.** É correção de bug, consequência registrada na [ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md). |
 | Deploy fora do horário comercial e congelamento de fim de ano | Postmortem 2022-04-12 (ações); #arquitetura 2022-12-15; #geral 2024-12-13 | **Não estrutural.** Regra de processo, não de arquitetura. |
-| Tenant da API identificado pelo dono do token (fim do header `X-Clinica`) | `9356b12` (2022-07-12) | **Não estável como decisão própria.** É a implementação, na API, do que a [ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md) decidiu ("ou do token, na API"), registrada lá como emenda à [ADR-009](ADR-009-autenticacao-do-app-com-laravel-sanctum.md). |
+| Tenant da API identificado pelo dono do token (fim do header `X-Clinica`) | `9356b12` (2022-07-12) | **Não estrutural por si só.** É a implementação, na API, do modelo decidido na [ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md) ("ou do token, na API"), registrada lá como emenda à [ADR-009](ADR-009-autenticacao-do-app-com-laravel-sanctum.md). |

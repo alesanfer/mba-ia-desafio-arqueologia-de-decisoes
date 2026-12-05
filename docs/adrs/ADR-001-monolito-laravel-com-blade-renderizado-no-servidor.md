@@ -1,7 +1,7 @@
 # ADR-001: Monólito Laravel com telas Blade renderizadas no servidor
 
 - **Status:** Accepted
-- **Data:** 2019-04-02
+- **Data:** 2019-04-01
 - **Decisores:** Helena Duarte (CEO), Rafael Lima (CTO), Juliana Prado
 - **Relações:**
   - relates to [ADR-008](ADR-008-api-rest-versionada-na-url-no-monolito.md)
@@ -23,7 +23,7 @@ O MVP precisava estar em produção para três clínicas parceiras em três mese
 
 ## Decisão
 
-Opção 1. A ata registra: "um monólito em **PHP com Laravel**, com as telas renderizadas no servidor em **Blade**. Sem front-end separado". No mesmo dia do commit inicial (`c5c258b`, Laravel 5.8), o commit `92b00f0` ("remove frontend do skeleton, vamos de blade puro") apagou o scaffolding de Vue/Sass/webpack (`webpack.mix.js`, `resources/js/bootstrap.js`).
+Opção 1. O primeiro registro da decisão está no git: em 2019-04-01, mesmo dia do commit inicial (`c5c258b`, Laravel 5.8), o commit `92b00f0` ("remove frontend do skeleton, vamos de blade puro") apagou o scaffolding de Vue/Sass/webpack (`webpack.mix.js`, `resources/js/bootstrap.js`). A ata do kickoff, no dia seguinte, formaliza a decisão e registra os motivos: "um monólito em **PHP com Laravel**, com as telas renderizadas no servidor em **Blade**. Sem front-end separado". Esta ADR usa a data do primeiro registro.
 
 A opção 2 foi descartada porque "ninguém do time tem experiência real com essa combinação e o prazo do MVP não comporta a curva de aprendizado". O Rafael ressalvou que "pode fazer sentido rever no futuro se houver app ou front mais rico".
 
@@ -47,7 +47,7 @@ A opção 2 foi descartada porque "ninguém do time tem experiência real com es
 
 ## Evidências
 
-- Rastro: `contexto/atas/2019-04-02-kickoff-tecnico.md`, seção 2 (decisão, motivos e alternativa descartada).
+- Rastro: `contexto/atas/2019-04-02-kickoff-tecnico.md`, seção 2 (2019-04-02: formalização, motivos e alternativa descartada).
 - Rastro: `docs/ARQUITETURA.md` (seção "Visão geral" e "Próximos passos").
 - Commits: `c5c258b` (2019-04-01, projeto inicial Laravel 5.8) e `92b00f0` (2019-04-01, remove frontend do skeleton).
 - Arquivos: `routes/web.php`, `public/css/painel.css`, `webpack.mix.js` (removido em `92b00f0`).

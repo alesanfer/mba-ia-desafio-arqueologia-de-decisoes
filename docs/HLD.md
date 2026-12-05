@@ -32,7 +32,7 @@ Infraestrutura de apoio:
 - **Redis**, para fila, sessão e cache ([ADR-005](adrs/ADR-005-fila-redis-com-worker-dedicado-para-lembretes.md), [ADR-012](adrs/ADR-012-sessoes-no-redis.md));
 - **S3**, para os anexos ([ADR-011](adrs/ADR-011-anexos-no-s3-com-url-pre-assinada.md)).
 
-```
+```text
 navegador (equipe) ──HTTPS──▶ [balanceador] ──▶ nginx ──FastCGI──▶ app (Laravel/PHP-FPM) ──SQL──▶ PostgreSQL
 app do paciente ────HTTPS/JSON (Bearer)──────▶     │                      │  │  └──S3 API──▶ S3 (anexos)
                                                     │                      │  └──RESP──▶ Redis (sessão, cache, fila)
@@ -95,7 +95,7 @@ Componentes do container da aplicação (detalhados no [C3](c4/horalis-c3.puml))
 
 ## 5. Modelo de dados
 
-Banco PostgreSQL **único, schema `public`**. Todas as tabelas da clínica têm `tenant_id` (FK para `tenants`, com índice), criado em `database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php` ([ADR-014](adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md)).
+Banco PostgreSQL **único, schema `public`**. Todas as tabelas da clínica têm `tenant_id` ([ADR-014](adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md)). Na unificação, sete tabelas ganharam a coluna, anulável, com FK para `tenants` e índice: profissionais, serviços, disponibilidades, bloqueios, pacientes, agendamentos e anexos (`database/migrations/2022_06_09_162000_add_tenant_id_to_tabelas_da_clinica.php`, que também cria o único `(tenant_id, email)` em `pacientes`). `users` já tinha a coluna, e `lista_espera` nasceu com ela.
 
 | Tabela | Principais colunas | Observações |
 |---|---|---|

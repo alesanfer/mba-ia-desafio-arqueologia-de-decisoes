@@ -1,7 +1,7 @@
 # ADR-002: PostgreSQL como banco de dados
 
 - **Status:** Accepted
-- **Data:** 2019-04-02
+- **Data:** 2019-04-01
 - **Decisores:** Rafael Lima (CTO)
 - **Relações:**
   - relates to [ADR-015](ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md)
@@ -17,7 +17,7 @@ O MVP precisava de um banco relacional para agenda, pacientes e agendamentos. Na
 
 ## Decisão
 
-Usar PostgreSQL como banco da aplicação. A escolha foi feita pelo Rafael antes do kickoff e registrada na ata sem discussão.
+Usar PostgreSQL como banco da aplicação. A escolha foi feita pelo Rafael antes do kickoff: o commit inicial de 2019-04-01 (`c5c258b`) já configura o banco. A ata de 2019-04-02 a registra sem discussão. Esta ADR usa a data do primeiro registro, o commit.
 
 ## Consequências
 

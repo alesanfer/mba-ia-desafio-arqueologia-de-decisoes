@@ -6,7 +6,7 @@ Reconstrução das decisões arquiteturais da Horalis (2019–2025) e do retrato
 
 ## Ferramentas de IA e para que foram usadas
 
-**Claude Code** (CLI, modelo Claude Opus), a ferramenta principal, usado para:
+**Claude Code** (no VS Code, modelo Claude Opus), a ferramenta principal, usado para:
 
 - ler o enunciado e propor o plano de trabalho;
 - percorrer os rastros (`contexto/`, `docs/ARQUITETURA.md`, `docs/postmortems/`), o `git log` completo, os diffs dos commits e o código no HEAD;
@@ -18,7 +18,7 @@ Reconstrução das decisões arquiteturais da Horalis (2019–2025) e do retrato
 
 1. **Plano.** A partir do enunciado, a IA propôs as fases do trabalho e uma primeira lista de decisões candidatas.
 2. **Rastros, em ordem cronológica.** Primeiro o `contexto/LEIA-ME.md`, que avisa que o material é incompleto e escrito de memória. Depois o `docs/ARQUITETURA.md`, a ata do kickoff, o #arquitetura, o #geral, o e-mail da DPO, o postmortem e a ata de tenancy. Daqui saiu o **porquê** de cada decisão, quando havia.
-3. **Histórico do git.** `git log --reverse` dos 156 commits, mais `git show` dos commits citados nos rastros ou que mexem em estrutura (compose, configs, dependências, pastas). Daqui saíram **o quê e quando**, e por isso as datas e janelas de cada decisão.
+3. **Histórico do git.** `git log --reverse` dos 161 commits de abril de 2019 a novembro de 2025, mais `git show` dos commits citados nos rastros ou que mexem em estrutura (compose, configs, dependências, pastas). Daqui saíram **o quê e quando**, e por isso as datas e janelas de cada decisão.
 4. **Código no HEAD.** Rotas, middlewares, tenancy, lembretes, jobs, comandos, configs, migrations e Docker. Daqui saiu **o que está vigente**.
 5. **Mapeamento** ([_mapeamento.md](docs/adrs/_mapeamento.md)): cruzamento commit × rastro e triagem pela regra dos 3 Es.
 6. **Produção:** primeiro as ADRs, com o script rodando a cada lote; depois o índice; depois o HLD, escrito a partir do código; por fim o C4, derivado do HLD e validado assim que o primeiro nível ficou pronto.
@@ -126,10 +126,10 @@ qualquer trecho com "/" que não tenha histórico no git. Para cada afirmação 
    - **Erro:** a IA pôs entre crases nomes de pacotes do Composer e a pasta de anexos em disco, que nunca foi versionada.
    - **Evidência:** o `_verificar.sh` acusou "caminho sem histórico na main" para os quatro trechos.
    - **Correção:** os trechos foram reescritos sem formato de caminho.
-5. **Ordem cronológica quebrada.**
-   - **Erro:** a IA sugeriu datar a ADR do PostgreSQL em 2019-04-01, a data do commit inicial, o que a colocaria antes da ADR-001 (2019-04-02).
-   - **Evidência:** a ata do kickoff, de 2019-04-02, registra o Postgres já configurado.
-   - **Correção:** a ADR usa a data da ata e cita o commit de 04-01 como evidência.
+5. **Data posterior ao primeiro registro da decisão.**
+   - **Erro:** a IA datou as ADRs do monólito e do PostgreSQL com o dia da ata do kickoff (2019-04-02), tratando a reunião como o momento da decisão.
+   - **Evidência:** o `git log --reverse` mostra `c5c258b` (Laravel com `pgsql`) e `92b00f0` ("vamos de blade puro") em 2019-04-01, um dia antes da ata. Pela regra da janela da decisão, que vai do primeiro registro ao último commit que a implementa, a data da ata podia ficar fora da janela.
+   - **Correção:** a [ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) e a [ADR-002](docs/adrs/ADR-002-postgresql-como-banco-de-dados.md) passaram a 2019-04-01, citando a ata como formalização.
 
 ## Como navegar a entrega
 
