@@ -26,14 +26,14 @@ Rascunho de trabalho usado para chegar às ADRs. Não é ADR. Ele guarda o que f
 | 2022-04 | `bc6e413` convênio; `a3612e0` postmortem | Postmortem: 380 schemas, 5h30 |
 | 2022-05 | `1be1d22`, `98ff77d`, `1896d92`: criptografia | E-mail da DPO 2022-05-03; ata 2022-05-20 |
 | 2022-06/07 | `396964c` … `827b1b7`, `9356b12`, `d7a7363`: schema único | Ata 2022-05-20; #arquitetura 2022-06-27. **Divergência** no #geral 2023-10-17 |
-| 2023-05/06 | `a08461f`, `0494bd3`, `8629f57` e os 3 reverts | #geral 2023-05-09 e 2023-06-06 |
+| 2023-05/06 | `a08461f`, `0494bd3`, `8629f57` e os 3 reverts | #geral 2023-05-09 e 2023-06-06. Teste revertido, não virou ADR (ver erro 7) |
 | 2023-09 | `174d1ba`, `e1dc55f`, `16d93d2`, `0e38e8f`: WhatsApp e fallback | #geral 2023-09-12 |
 | 2023-12 | `5b4aca3`: remove `EmailCanal` | Nenhum rastro (ver erro 1 abaixo) |
 | 2024-2025 | Ajustes, upgrades, refatoração da disponibilidade, compose | #arquitetura 2024-03-12 (timeouts), 2025-03-11 (entrypoint) |
 
 ## Decisões que viraram ADR
 
-Ver [README.md](README.md). São 16 ADRs, de 001 a 016.
+Ver [README.md](README.md). São 15 ADRs, de 001 a 015.
 
 ## Erros da IA pegos na conferência
 
@@ -43,3 +43,4 @@ Ver [README.md](README.md). São 16 ADRs, de 001 a 016.
 4. **Citações lidas como caminhos inexistentes.** Os rascunhos traziam, entre crases, nomes de pacotes do Composer e a pasta de anexos em disco, que nunca foi versionada. O `_verificar.sh` acusou "caminho sem histórico na main" para os quatro trechos. **Correção:** os trechos foram reescritos sem formato de caminho, e uma varredura extra procurou outros trechos com "/" sem histórico.
 5. **Data posterior ao primeiro registro.** As ADRs do monólito e do PostgreSQL foram datadas pela ata do kickoff (2019-04-02), mas `c5c258b` e `92b00f0` já as implementam em 2019-04-01. Pela regra da janela, que vai do primeiro registro ao último commit que implementa, a data da ata podia cair fora. **Correção:** ADR-001 e ADR-002 em 2019-04-01, com a ata citada como formalização.
 6. **Contagem de commits.** O primeiro rascunho do README falava em "156 commits" sem ter contado. `git rev-list --count 989d7cc` mostrou 161 até novembro de 2025. **Correção:** os números foram ajustados no README e aqui.
+7. **Teste revertido registrado como decisão rejeitada.** A IA transformou o POC de Scout e Meilisearch (2023-05/06) em uma ADR com status Rejected. O próprio rastro mostra outra coisa: o Rafael autorizou como prova ("duas semanas e a gente decide", #geral 2023-05-09), e os três commits foram revertidos em 2023-06-06 (`a9de541`, `307e564`, `c99efbb`). Uma prova temporária que não deixou nada no sistema não é decisão de arquitetura. O erro foi apontado na revisão da entrega. **Correção:** a ADR saiu da pasta, a do WhatsApp passou de 016 para 015, o índice, o HLD e a ADR-002 deixaram de linkar a ADR removida, e o teste foi para os candidatos descartados com a justificativa dos 3 Es.

@@ -24,8 +24,7 @@ Porta de entrada das ADRs reconstruídas a partir do código, do histórico do g
 | [ADR-012](ADR-012-sessoes-no-redis.md) | Sessões do painel no Redis | Accepted | 2021-08-10 |
 | [ADR-013](ADR-013-criptografia-de-cpf-e-notas-clinicas-em-nivel-de-campo.md) | Criptografia de CPF e notas clínicas em nível de campo, com hash para busca | Accepted | 2022-05-04 |
 | [ADR-014](ADR-014-schema-unico-com-tenant-id-e-escopo-global.md) | Schema único com `tenant_id` e escopo global na aplicação | Accepted | 2022-05-20 |
-| [ADR-015](ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md) | Busca de pacientes com Laravel Scout e Meilisearch | Rejected | 2023-06-06 |
-| [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md) | WhatsApp pela Cloud API da Meta como canal principal, com fallback para SMS | Accepted | 2023-09-12 |
+| [ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md) | WhatsApp pela Cloud API da Meta como canal principal, com fallback para SMS | Accepted | 2023-09-12 |
 
 ```mermaid
 timeline
@@ -44,8 +43,7 @@ timeline
          : ADR-012 Sessões no Redis
     2022 : ADR-013 Criptografia por campo
          : ADR-014 Schema único com tenant_id
-    2023 : ADR-015 Meilisearch rejeitado
-         : ADR-016 WhatsApp com fallback SMS
+    2023 : ADR-015 WhatsApp com fallback SMS
 ```
 
 ### Pontos de atenção registrados nas ADRs
@@ -62,7 +60,7 @@ timeline
 
 ## Relações entre as ADRs
 
-Cada seta corresponde a uma relação declarada nos metadados das ADRs, uma seta por par. Em verde estão as decisões vigentes, em cinza as substituídas e em vermelho a rejeitada.
+Cada seta corresponde a uma relação declarada nos metadados das ADRs, uma seta por par. Em verde estão as decisões vigentes e em cinza as substituídas.
 
 ```mermaid
 graph LR
@@ -80,31 +78,27 @@ graph LR
     ADR012["ADR-012<br/>Sessões no Redis"]
     ADR013["ADR-013<br/>Criptografia por campo"]
     ADR014["ADR-014<br/>Schema único + tenant_id"]
-    ADR015["ADR-015<br/>Meilisearch"]
-    ADR016["ADR-016<br/>WhatsApp + fallback SMS"]
+    ADR015["ADR-015<br/>WhatsApp + fallback SMS"]
 
     ADR014 ==>|supersedes| ADR003
     ADR005 ==>|supersedes| ADR004
-    ADR016 -->|amends| ADR007
+    ADR015 -->|amends| ADR007
     ADR014 -->|amends| ADR009
     ADR003 -.->|depends on| ADR002
     ADR007 -.->|depends on| ADR006
-    ADR016 -.->|depends on| ADR006
+    ADR015 -.->|depends on| ADR006
     ADR009 -.->|depends on| ADR008
     ADR011 -.->|depends on| ADR010
     ADR012 -.->|depends on| ADR010
     ADR014 -.->|depends on| ADR013
     ADR008 ---|relates to| ADR001
-    ADR015 ---|relates to| ADR002
     ADR010 ---|relates to| ADR005
     ADR012 ---|relates to| ADR005
 
     classDef vigente fill:#e6f4ea,stroke:#2e7d32,color:#1b1b1b
     classDef substituida fill:#eeeeee,stroke:#757575,color:#555555
-    classDef rejeitada fill:#fdecea,stroke:#c62828,color:#1b1b1b
-    class ADR001,ADR002,ADR005,ADR006,ADR007,ADR008,ADR009,ADR010,ADR011,ADR012,ADR013,ADR014,ADR016 vigente
+    class ADR001,ADR002,ADR005,ADR006,ADR007,ADR008,ADR009,ADR010,ADR011,ADR012,ADR013,ADR014,ADR015 vigente
     class ADR003,ADR004 substituida
-    class ADR015 rejeitada
 ```
 
 Legenda: `==>` supersedes; `-->` amends; `-.->` depends on; `---` relates to.
@@ -121,7 +115,8 @@ Critério: a regra dos 3 Es. Para virar ADR, a decisão precisa ser **estrutural
 | Versões de PostgreSQL e Redis, imagens com tag fixa | `ea99585`, `3962b4f`, `c83bd4a`, `989d7cc` | **Não estrutural.** Atualizações de versão das mesmas tecnologias ([ADR-002](ADR-002-postgresql-como-banco-de-dados.md), [ADR-005](ADR-005-fila-redis-com-worker-dedicado-para-lembretes.md)). |
 | Ajuste de `timeout`, `tries` e `backoff` dos jobs | `83763e2`; #arquitetura 2024-03-12 | **Não estrutural.** Ajuste operacional dentro da [ADR-005](ADR-005-fila-redis-com-worker-dedicado-para-lembretes.md), registrado como consequência nela. |
 | Scheduler em contêiner próprio, rota `/health`, gzip no nginx, entrypoint que espera o banco | `d93c79b`, `3f8c39d`, `239b90b`, `eff7ee9` | **Não estrutural.** Ajustes de infraestrutura e de ambiente sem alternativa debatida. O scheduler em contêiner é consequência registrada na [ADR-010](ADR-010-migracao-da-vps-para-a-aws.md). |
-| Remoção do canal de e-mail dos lembretes | `5b4aca3` (2023-12-05); `ecca671`; `16d93d2` | **Não evidente como decisão.** O e-mail deixou de ser o padrão em 2020 (`ecca671`, [ADR-007](ADR-007-sms-via-twilio-como-canal-de-lembrete.md)) e ficou inalcançável em `16d93d2` ([ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)). O commit de 2023-12 só apaga código morto. |
+| Busca de pacientes com Laravel Scout e Meilisearch (teste de 2023) | `a08461f`, `0494bd3`, `8629f57`, revertidos em `a9de541`, `307e564`, `c99efbb` (2023-06-06); #geral 2023-05-09 a 2023-06-07 | **Não estável e não estrutural.** Foi uma prova temporária, autorizada como teste ("duas semanas e a gente decide", Rafael, #geral 2023-05-09), e revertida por inteiro quatro semanas depois. Não deixou nada no sistema nem mudou a forma dele: a busca continua no banco ([ADR-002](ADR-002-postgresql-como-banco-de-dados.md)). A limitação da busca por nome aparece como risco no [HLD](../HLD.md). |
+| Remoção do canal de e-mail dos lembretes | `5b4aca3` (2023-12-05); `ecca671`; `16d93d2` | **Não evidente como decisão.** O e-mail deixou de ser o padrão em 2020 (`ecca671`, [ADR-007](ADR-007-sms-via-twilio-como-canal-de-lembrete.md)) e ficou inalcançável em `16d93d2` ([ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)). O commit de 2023-12 só apaga código morto. |
 | Remoção do mailhog do compose | `9ca4b39` (2024-06-11) | **Não estrutural.** Ferramenta do ambiente de desenvolvimento; o diff só troca `MAIL_MAILER` para `log`. |
 | Evento `AgendamentoStatusAlterado` com listeners (log de status e aviso à lista de espera) | `8aad4ed`, `9c5c3ab`, `3f24942` | **Não evidente.** Nenhum rastro discute a escolha. É um padrão interno do framework usado em uma única funcionalidade, sem alternativa registrada. Aparece no [HLD](../HLD.md) como componente. |
 | Extração da disponibilidade para um serviço (`app/Agenda/Disponibilidade.php`) | `e3b2252`, `8cd4f7d` | **Não estrutural.** Refatoração interna que unifica o cálculo de horários do painel e da API, sem mudar containers, dados ou interfaces. |

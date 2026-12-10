@@ -130,16 +130,20 @@ qualquer trecho com "/" que não tenha histórico no git. Para cada afirmação 
    - **Erro:** a IA datou as ADRs do monólito e do PostgreSQL com o dia da ata do kickoff (2019-04-02), tratando a reunião como o momento da decisão.
    - **Evidência:** o `git log --reverse` mostra `c5c258b` (Laravel com `pgsql`) e `92b00f0` ("vamos de blade puro") em 2019-04-01, um dia antes da ata. Pela regra da janela da decisão, que vai do primeiro registro ao último commit que a implementa, a data da ata podia ficar fora da janela.
    - **Correção:** a [ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) e a [ADR-002](docs/adrs/ADR-002-postgresql-como-banco-de-dados.md) passaram a 2019-04-01, citando a ata como formalização.
+6. **Teste revertido registrado como decisão rejeitada** (apontado na revisão da entrega).
+   - **Erro:** a IA registrou o POC de Scout e Meilisearch de 2023 como uma ADR com status Rejected.
+   - **Evidência:** o teste foi autorizado como prova ("duas semanas e a gente decide", #geral 2023-05-09), e os três commits foram revertidos em 2023-06-06 (`a9de541`, `307e564`, `c99efbb`). Uma prova temporária que não deixou nada no sistema não é decisão de arquitetura.
+   - **Correção:** a ADR foi removida, a do WhatsApp passou a ser a [ADR-015](docs/adrs/ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md), e o teste foi para os [candidatos descartados](docs/adrs/README.md#candidatos-avaliados-que-não-viraram-adr) com a justificativa dos 3 Es.
 
 ## Como navegar a entrega
 
 Ordem sugerida de leitura:
 
 1. **[docs/adrs/README.md](docs/adrs/README.md):** índice das ADRs, com linha do tempo, grafo de relações e candidatos que não viraram ADR, justificados pelos 3 Es.
-2. **ADRs**, de [ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) a [ADR-016](docs/adrs/ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md). Três delas valem como amostra:
+2. **ADRs**, de [ADR-001](docs/adrs/ADR-001-monolito-laravel-com-blade-renderizado-no-servidor.md) a [ADR-015](docs/adrs/ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md). Três delas valem como amostra:
    - [ADR-014](docs/adrs/ADR-014-schema-unico-com-tenant-id-e-escopo-global.md): divergência entre fontes;
    - [ADR-010](docs/adrs/ADR-010-migracao-da-vps-para-a-aws.md): Needs Input;
-   - [ADR-015](docs/adrs/ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md): decisão rejeitada.
+   - [ADR-015](docs/adrs/ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md): decisão que emenda outra (amends ADR-007).
 3. **[docs/HLD.md](docs/HLD.md):** a Horalis como está hoje.
 4. **[docs/c4/](docs/c4/):** [C1 contexto](docs/c4/horalis-c1.puml), [C2 containers](docs/c4/horalis-c2.puml) e [C3 componentes](docs/c4/horalis-c3.puml).
 5. **Apoio:** [docs/adrs/_mapeamento.md](docs/adrs/_mapeamento.md) (levantamento intermediário) e [docs/adrs/_verificar.sh](docs/adrs/_verificar.sh) (`bash docs/adrs/_verificar.sh` confere a entrega).

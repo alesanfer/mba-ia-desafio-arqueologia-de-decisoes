@@ -5,7 +5,7 @@
 - **Decisores:** Rafael Lima
 - **Relações:**
   - relates to [ADR-007](ADR-007-sms-via-twilio-como-canal-de-lembrete.md)
-  - relates to [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)
+  - relates to [ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)
 
 ## Contexto e problema
 

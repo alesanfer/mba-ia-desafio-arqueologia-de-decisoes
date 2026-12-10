@@ -3,8 +3,7 @@
 - **Status:** Accepted
 - **Data:** 2019-04-01
 - **Decisores:** Rafael Lima (CTO)
-- **Relações:**
-  - relates to [ADR-015](ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md)
+- **Relações:** nenhuma declarada nesta ADR (a [ADR-003](ADR-003-isolamento-de-clinicas-por-schema-no-postgresql.md) depende desta)
 
 ## Contexto e problema
 
@@ -30,7 +29,7 @@ Usar PostgreSQL como banco da aplicação. A escolha foi feita pelo Rafael antes
 ### Negativas
 
 - **Needs Input:** as fontes não registram desvantagens consideradas na escolha.
-- Ver também a [ADR-015](ADR-015-busca-de-pacientes-com-scout-e-meilisearch.md): a busca de pacientes por nome continua no banco, com as limitações de busca aproximada que motivaram o teste do Meilisearch.
+- A busca de pacientes por nome continua no banco, sem tolerância a erro de digitação ou falta de acento (`app/Http/Controllers/PacienteController.php`). Um teste com Scout e Meilisearch em 2023 foi revertido (`a9de541`, `307e564`, `c99efbb`) e não virou decisão (ver os [candidatos descartados no índice](README.md#candidatos-avaliados-que-não-viraram-adr)).
 
 ## Needs Input
 

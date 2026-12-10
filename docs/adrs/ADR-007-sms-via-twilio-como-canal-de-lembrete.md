@@ -5,7 +5,7 @@
 - **Decisores:** Rafael Lima, Helena Duarte
 - **Relações:**
   - depends on [ADR-006](ADR-006-interface-canallembrete-para-canais-de-lembrete.md)
-  - amended by [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)
+  - amended by [ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md)
 
 ## Contexto e problema
 
@@ -28,7 +28,7 @@ Implementação: `8aad430` (2020-03-12, `app/Lembretes/Canais/SmsTwilio.php` e `
 ### Positivas
 
 - O e-mail deixou de ser o canal padrão. O SMS não depende de o paciente abrir a caixa de entrada.
-- Desde a [ADR-016](ADR-016-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md), o SMS continua como fallback do WhatsApp (`config/lembretes.php`: `'canais' => ['whatsapp', 'sms']`).
+- Desde a [ADR-015](ADR-015-whatsapp-cloud-api-como-canal-principal-com-fallback-para-sms.md), o SMS continua como fallback do WhatsApp (`config/lembretes.php`: `'canais' => ['whatsapp', 'sms']`).
 
 ### Negativas
 
